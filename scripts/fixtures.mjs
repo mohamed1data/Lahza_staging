@@ -53,7 +53,6 @@ export async function createDemoTenant({
     const hiddenItem = await item(food, 'صنف مخفي', 1000, { visible: false });
     const inHiddenCat = await item(hiddenCat, 'صنف في قسم مخفي', 1000);
 
-    await c.query('UPDATE app.menu_items SET is_featured = true WHERE id = ANY($1)', [[latte, burger]]);
     const tableRows = (await c.query('SELECT id, label, token FROM app.dining_tables ORDER BY sort')).rows;
     return {
       id, slug, name, tables: tableRows,

@@ -228,17 +228,8 @@ function openItem(id) {
     const unit = it.price_piasters + it.option_groups.flatMap((g) => g.options).filter((o) => opts.includes(o.id)).reduce((s, o) => s + o.price_delta_piasters, 0);
     const names = it.option_groups.flatMap((g) => g.options).filter((o) => opts.includes(o.id)).map((o) => o.name);
     cart.push({ item_id: it.id, qty, option_ids: opts, name: it.name, extra: names.join('، '), unit });
-    idem = null; save(); hide(); renderBar(); suggest(it.id);
+    idem = null; save(); hide(); renderBar();
   };
-}
-
-// بعد الإضافة: اللي المطعم بيرشّحه ولسه مش في الطلب
-function suggest(justAdded) {
-  const list = D.menu.flatMap((k) => k.items).filter((i) => i.is_featured && i.is_available && i.id !== justAdded && !cart.some((l) => l.item_id === i.id)).slice(0, 3);
-  if (!list.length) return;
-  show(`<h2>تكمّل طلبك بإيه؟</h2>${list.map((i) => `<button class="item" data-sg="${i.id}"><span><b>${esc(i.name)}</b><span class="price">${egp(i.price_piasters)}</span></span></button>`).join('')}<button class="btn ghost full" id="no">لا، كده تمام</button>`);
-  $('#no').onclick = hide;
-  document.querySelectorAll('[data-sg]').forEach((b) => b.onclick = () => openItem(b.dataset.sg));
 }
 
 function save() { store.set('cart', cart); store.set('idem', idem); }
@@ -255,7 +246,6 @@ function openCart() {
   show(`<h3>طلبك</h3>${cart.map((l, i) => `<div class="row"><span>${l.qty.toLocaleString('ar-EG')}× ${esc(l.name)}${l.extra ? `<br><small style="color:var(--muted)">${esc(l.extra)}</small>` : ''}</span>
     <span>${egp(l.unit * l.qty)}<br><button data-rm="${i}" style="color:#B91C1C;font-size:.85rem">شيل</button></span></div>`).join('')}
     <div class="row"><b>الإجمالي</b><b>${egp(total())}</b></div>
-    <p style="color:var(--muted);font-size:.92rem;margin-top:10px">معاك حد لسه ماطلبش؟ ضيف طلبه هنا، أو يطلب من موبايله بنفس كود الترابيزة.</p>
     <textarea id="note" rows="2" maxlength="300" placeholder="ملاحظة للمطبخ (اختياري)"></textarea>
     <p class="err" id="sendE"></p><button class="btn full" id="send">ابعت الطلب</button>`);
   $('#sheetBody').onclick = (e) => { const r = e.target.dataset.rm; if (r === undefined) return;
@@ -276,7 +266,7 @@ async function poll(now) {
     try {
       const { orders } = await api('/session');
       $('#mine').style.display = orders.length ? 'block' : 'none';
-      $('#orders').innerHTML = orders.slice().reverse().map((o) => `<div class="order"><span class="st">${D.restaurant.pay_first && o.status === 'submitted' && !o.paid ? `ادفع ${egp(o.due_piasters)} للكاشير عشان يتحضّر` : STATUS[o.status]}</span>
+      $('#orders').innerHTML = orders.slice().reverse().map((o) => `<div class="order"><span class="st">${STATUS[o.status]}</span>
         ${o.items.map((i) => `<div>${i.qty.toLocaleString('ar-EG')}× ${esc(i.name)}</div>`).join('')}</div>`).join('');
     } catch (e) { if (e === 'table_closed' || e === 'join_required') { D.table.joined = false; D.table.open = e !== 'table_closed'; renderGate(); return; } }
   }
