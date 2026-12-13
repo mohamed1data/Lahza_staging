@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>لحظة | المنصة</title>
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:480px;margin:auto;padding:16px;background:#f5f5f4}input,button{font:inherit;width:100%;box-sizing:border-box;padding:12px;margin-top:10px;border-radius:12px;border:1px solid #ddd}button{background:#1c1917;color:#fff}div.c{background:#fff;padding:12px;border-radius:12px;margin-top:10px;overflow-wrap:anywhere}[hidden]{display:none}</style></head><body>
+<h2>لوحة المنصة</h2>
+<div id="in" hidden><input id="u" placeholder="اسم المستخدم" autocapitalize="off"><input id="p" type="password" placeholder="الباسورد"><button id="go">دخول</button></div>
+<div id="app" hidden><input id="name" placeholder="اسم المطعم"><input id="slug" placeholder="الرابط بالإنجليزي (مثال: nile-cafe)" dir="ltr" autocapitalize="off"><input id="n" type="number" min="1" max="200" placeholder="عدد الترابيزات"><button id="add">إنشاء مطعم</button><div id="new"></div><h3>المطاعم</h3><div id="list"></div></div>
+<p id="e" style="color:#b91c1c"></p>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const ERR = { invalid_credentials: 'البيانات غلط', too_many_attempts: 'محاولات كتير، استنى ١٥ دقيقة', conflict: 'الرابط ده مستخدم', invalid_data: 'الرابط غير مسموح (حروف إنجليزي صغيرة وأرقام و -)', invalid_field: 'راجع البيانات' };
+async function api(path, body) {
+  const r = await fetch('/api/p' + path, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : {});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw j.error;
+  return j;
+}
+const fail = (e) => { if (e === 'login_required') { $('#in').hidden = false; $('#app').hidden = true; } else $('#e').textContent = ERR[e] || 'حصلت مشكلة'; };
+async function load() {
+  try { const { tenants } = await api('/tenants'); $('#in').hidden = true; $('#app').hidden = false;
+    $('#list').innerHTML = tenants.map((t) => `<div class="c"><b>${esc(t.name)}</b><br><a href="/s/${esc(t.slug)}">/s/${esc(t.slug)}</a> · ${esc(t.status)}</div>`).join(''); }
+  catch (e) { fail(e); }
+}
+$('#go').onclick = async () => { $('#e').textContent = ''; try { await api('/login', { login: $('#u').value, secret: $('#p').value }); $('#p').value = ''; load(); } catch (e) { fail(e); } };
+$('#add').onclick = async () => {
+  $('#e').textContent = ''; $('#add').disabled = true;
+  try { const r = await api('/tenants', { name: $('#name').value, slug: $('#slug').value.trim(), tables: Number($('#n').value) });
+    $('#new').innerHTML = `<div class="c"><b>احفظ البيانات دلوقتي، مش هتظهر تاني</b><br>manager: ${esc(r.manager_password)}<br>cashier: ${r.cashier_pin}<br>kitchen: ${r.kitchen_pin}<hr>${r.tables.map((t) => `ترابيزة ${esc(t.label)}: <a href="/t/${t.token}">${location.origin}/t/${t.token}</a>`).join('<br>')}</div>`; load(); }
+  catch (e) { fail(e); } finally { $('#add').disabled = false; }
+};
+load();
+</script></body></html>

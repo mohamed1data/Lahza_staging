@@ -1,0 +1,13 @@
+{
+  "regions": ["fra1"],
+  "rewrites": [
+    { "source": "/admin", "destination": "/admin.html" },
+    { "source": "/t/:token", "destination": "/t.html" },
+    { "source": "/s/:slug", "destination": "/staff.html" }
+  ],
+  "headers": [{ "source": "/(.*)", "headers": [
+    { "key": "X-Content-Type-Options", "value": "nosniff" },
+    { "key": "Referrer-Policy", "value": "same-origin" },
+    { "key": "X-Frame-Options", "value": "DENY" }
+  ]}]
+}

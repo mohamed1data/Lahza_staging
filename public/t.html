@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المنيو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@700&family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#333;--accent:#999;--ink:#1C1917;--muted:#78716C;--line:#E7E5E4;--bg:#FAFAF9;--card:#fff;--ok:#15803D;--warn:#B45309}
+*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%}body{overflow-x:clip}
+body{font:16px/1.6 "Readex Pro",system-ui,sans-serif;color:var(--ink);background:var(--bg);padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{background:var(--brand);color:#fff;padding:calc(20px + env(safe-area-inset-top)) 20px 18px}
+header img{width:56px;height:56px;border-radius:14px;object-fit:cover;background:#fff;margin-bottom:10px}
+header h1{font-size:1.7rem;line-height:1.2;font-weight:700}
+header p{opacity:.85;font-size:.95rem}
+#gate{margin:16px;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+#gate h2{font-size:1.1rem;margin-bottom:6px}
+#gate p{color:var(--muted);font-size:.95rem}
+.code{display:flex;gap:8px;margin-top:12px}.code .btn{flex:none}
+.code input{flex:1;min-width:0;width:100%;font-size:1.6rem;letter-spacing:.4em;text-align:center;padding:10px;border:2px solid var(--line);border-radius:12px;direction:ltr}
+.btn{background:var(--brand);color:#fff;padding:12px 18px;border-radius:12px;font-weight:500}
+.btn[disabled]{opacity:.5}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:10px 16px;border-bottom:1px solid var(--line);scrollbar-width:none}
+nav button{white-space:nowrap;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:.92rem}
+nav button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+section{padding:8px 16px 4px;scroll-margin-top:60px}
+section h2{font-size:1.15rem;margin:14px 0 6px}
+.item{display:flex;gap:12px;width:100%;text-align:start;padding:14px 0;border-bottom:1px solid var(--line)}
+.item>span{flex:1;min-width:0}.item img{width:84px;height:84px;border-radius:12px;object-fit:cover;flex:none}
+.item b{display:block;font-weight:500}
+.item small{display:block;color:var(--muted);font-size:.88rem;line-height:1.5}
+.price{font-weight:700;margin-top:4px;display:block}
+.item.out{opacity:.45}
+.tag{font-size:.78rem;color:var(--warn);font-weight:500}
+#bar{position:fixed;inset:auto 12px calc(12px + env(safe-area-inset-bottom));display:none;justify-content:space-between;align-items:center;background:var(--accent);color:#fff;padding:14px 18px;border-radius:16px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+#sheet{position:fixed;inset:0;z-index:20;display:none;background:rgba(0,0,0,.4)}
+#sheet>div{position:absolute;inset:auto 0 0;max-height:88vh;overflow:auto;background:var(--card);border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+#sheet h3{font-size:1.25rem}
+fieldset{border:0;padding:0;margin:14px 0}
+legend{font-weight:500;margin-bottom:4px}
+legend small{color:var(--muted);font-weight:400}
+label.opt{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+label.opt span{flex:1}
+label.opt input{width:20px;height:20px;accent-color:var(--brand)}
+.qty{display:flex;align-items:center;gap:16px;margin:16px 0}
+.qty button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);font-size:1.3rem}
+.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+textarea,.field{width:100%;padding:10px;border:1px solid var(--line);border-radius:12px;margin-top:8px}
+.full{width:100%;margin-top:14px}
+.err{color:#B91C1C;font-size:.92rem;margin-top:8px;min-height:1em}
+#mine{margin:16px;display:none}
+.order{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.st{font-size:.85rem;font-weight:500;color:var(--ok)}
+.actions{display:flex;gap:8px;margin:0 16px}
+.actions .btn{flex:1}
+#loyal{margin:16px;padding:16px;border-radius:16px;border:2px dashed var(--accent);display:none}
+footer{text-align:center;padding:24px 16px;color:var(--muted);font-size:.9rem}
+footer a{color:var(--ink);margin:0 8px}
+@media (prefers-reduced-motion:no-preference){#sheet>div{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.6}}}
+header{text-align:center;padding-block:calc(40px + env(safe-area-inset-top)) 34px;border-radius:0 0 50% 50%/0 0 28px 28px;background:radial-gradient(120% 90% at 50% 0,color-mix(in srgb,var(--accent) 55%,var(--brand)),var(--brand) 70%)}
+header img{width:84px;height:84px;border-radius:50%}
+h1,section h2,#hi h2,#sheet h2{font-family:"El Messiri","Readex Pro",sans-serif}header h1{font-size:2.3rem}section h2{font-size:1.45rem}
+.item .ph{flex:none;width:84px;height:84px;border-radius:42px 42px 12px 12px;display:grid;place-items:center;background:color-mix(in srgb,var(--brand) 10%,#fff);color:var(--brand);font:700 2rem "El Messiri",sans-serif}
+.item img{border-radius:42px 42px 12px 12px}
+#hi{margin:16px;padding:16px;background:var(--card);border-radius:18px;border:1px solid var(--line)}
+[hidden]{display:none!important}body{max-width:640px;margin-inline:auto}
+</style>
+</head>
+<body>
+<header id="top"><h1>…</h1></header>
+<div id="hi" hidden></div>
+<div id="gate" hidden></div>
+<div id="mine"><h2 style="font-size:1.1rem;margin-bottom:8px">طلباتك</h2><div id="orders"></div></div>
+<div class="actions" id="acts" hidden><button class="btn ghost" data-call="call_waiter">نادي الجرسون</button><button class="btn ghost" data-call="request_bill">اطلب الحساب</button></div>
+<div id="loyal"></div>
+<nav id="tabs"></nav>
+<main id="menu"></main>
+<footer id="foot"></footer>
+<button id="bar"><span id="barN"></span><span id="barT"></span></button>
+<div id="sheet"><div id="sheetBody"></div></div>
+<script>
+const token = location.pathname.split('/').filter(Boolean).pop();
+const API = `/api/t/${token}`;
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const egp = (p) => `${(p / 100).toLocaleString('ar-EG', { maximumFractionDigits: 2 })} ج.م`;
+const STATUS = { submitted: 'اتبعت للكاشير', accepted: 'اتأكد', preparing: 'بيتحضّر', ready: 'جاهز', served: 'اتقدّم', cancelled: 'اتلغى' };
+const ERR = {
+  wrong_code: 'الكود غلط. اتأكد منه مع الكاشير.', too_many_attempts: 'محاولات كتير. استنى ٥ دقايق.',
+  table_closed: 'الترابيزة اتقفلت. كلّم الكاشير.', join_required: 'دخّل كود الترابيزة الأول.',
+  item_unavailable: 'صنف في طلبك خلص. شيله وجرّب تاني.', option_unavailable: 'إضافة في طلبك خلصت.',
+  restaurant_unavailable: 'المنيو مش متاح دلوقتي.', table_not_found: 'الكود ده مش شغال. اسأل الكاشير.',
+};
+const say = (e) => ERR[e] || 'حصلت مشكلة في الاتصال. جرّب تاني.';
+
+let D, cart = [], idem = null, pollT = null;
+const store = { get: (k) => { try { return JSON.parse(sessionStorage.getItem(token + k)); } catch { return null; } },
+  set: (k, v) => { try { sessionStorage.setItem(token + k, JSON.stringify(v)); } catch {} } };
+
+async function api(path, body) {
+  const r = await fetch(API + path, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : {});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw j.error || 'network';
+  return j;
+}
+
+async function load() {
+  try { D = await api(''); } catch (e) { $('#top').innerHTML = `<h1>${esc(say(e))}</h1>`; return; }
+  const R = D.restaurant;
+  document.title = R.name;
+  document.documentElement.style.setProperty('--brand', R.color_primary);
+  document.documentElement.style.setProperty('--accent', R.color_accent);
+  $('#top').innerHTML = `${R.logo_path ? `<img src="${esc(R.logo_path)}" alt="">` : ''}<h1>${esc(R.name)}</h1><p>ترابيزة ${esc(D.table.label)}</p>`;
+  cart = store.get('cart') || []; idem = store.get('idem');
+  renderGate(); renderMenu(); renderBar(); renderFoot();
+  renderHi(); welcome();
+  if (D.table.joined) poll();
+}
+
+const local = { get: (k) => { try { return localStorage.getItem('lz_' + k); } catch { return null; } },
+  set: (k, v) => { try { localStorage.setItem('lz_' + k, v); } catch {} } };
+
+// آخر طلب بأسعار وإضافات المنيو الحالي؛ اللي خلص أو اتشال بيتساب
+function lastLines() {
+  return (D.last_order || []).flatMap((l) => {
+    const it = l.item_id && findItem(l.item_id); if (!it?.is_available) return [];
+    const picked = []; 
+    for (const g of it.option_groups) {
+      const on = g.options.filter((o) => o.is_available && l.options.some((x) => x.group === g.name && x.name === o.name));
+      if (on.length < g.min_select || on.length > g.max_select) return [];
+      picked.push(...on);
+    }
+    if (picked.length !== l.options.length) return [];
+    return [{ item_id: it.id, qty: l.qty, option_ids: picked.map((o) => o.id), name: it.name, extra: picked.map((o) => o.name).join('، '), unit: it.price_piasters + picked.reduce((s, o) => s + o.price_delta_piasters, 0) }];
+  });
+}
+
+function renderHi() {
+  const h = $('#hi'), name = local.get('nick'), lines = lastLines(), L = D.loyalty;
+  h.hidden = !name && !lines.length && !L;
+  h.innerHTML = `<h2>${lines.length ? 'نورتنا تاني' : 'أهلاً'}${name ? ` يا ${esc(name)}` : ''}</h2>
+    ${L ? `<p>${L.reward ? 'ليك هدية مستنياك' : `زياراتك: ${L.visits.toLocaleString('ar-EG')} من ${D.restaurant.loyalty_visits.toLocaleString('ar-EG')}`}</p>` : ''}
+    ${lines.length ? `<p style="color:var(--muted)">آخر مرة: ${lines.map((l) => esc(l.name)).join('، ')}</p>${D.restaurant.table_ordering ? '<button class="btn full" id="again">اطلب تاني</button>' : ''}` : ''}`;
+  if ($('#again')) $('#again').onclick = () => { cart.push(...lines); idem = null; save(); renderBar(); openCart(); };
+}
+
+function welcome() {
+  const gift = () => {
+    if (!D.loyalty?.reward || store.get('gift')) return;
+    store.set('gift', 1);
+    show('<h2>مبروك، ليك هدية</h2><p>ورّي الشاشة دي للكاشير وانت بتطلب.</p><button class="btn full" id="ok">تمام</button>');
+    $('#ok').onclick = hide;
+  };
+  if (local.get('nick') !== null || D.last_order.length) return gift();
+  show(`<h2>أهلاً بيك في ${esc(D.restaurant.name)}</h2><p>نناديك بإيه؟</p><input class="field" id="wn" maxlength="40" autocomplete="given-name"><button class="btn full" id="go">شوف المنيو</button>`);
+  $('#go').onclick = () => { local.set('nick', $('#wn').value.trim()); hide(); renderHi(); gift(); };
+}
+
+function renderGate() {
+  const g = $('#gate'); const T = D.table;
+  $('#acts').hidden = !T.joined;
+  if (T.joined || !D.restaurant.table_ordering) { g.hidden = true; return; }
+  g.hidden = false;
+  g.innerHTML = !T.open
+    ? '<h2>الترابيزة لسه مش مفتوحة</h2><p>تقدر تتفرج على المنيو. عشان تطلب، اطلب من الكاشير يفتح الترابيزة ويديك الكود.</p>'
+    : `<h2>دخّل كود الترابيزة</h2><p>الكود ٤ أرقام، هتلاقيه مع الكاشير.</p>
+       <div class="code"><input id="code" inputmode="numeric" maxlength="4" autocomplete="one-time-code" aria-label="كود الترابيزة"><button class="btn" id="joinB">دخول</button></div><p class="err" id="joinE"></p>`;
+  const b = $('#joinB'); if (!b) return;
+  const input = $('#code');
+  const join = async () => {
+    if (b.disabled) return;
+    b.disabled = true; $('#joinE').textContent = '';
+    try { await api('/join', { code: input.value }); D.table.joined = true; renderGate(); poll(); }
+    catch (e) { $('#joinE').textContent = say(e); input.value = ''; } finally { b.disabled = false; }
+  };
+  b.onclick = join;
+  // أرقام عربي أو إنجليزي، وأول ما يبقوا ٤ يدخل لوحده
+  input.oninput = () => { input.value = input.value.replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 1632).replace(/\D/g, ''); if (input.value.length === 4) join(); };
+}
+
+function renderMenu() {
+  $('#tabs').innerHTML = D.menu.map((k, i) => `<button data-k="${k.id}" class="${i ? '' : 'on'}">${esc(k.name)}</button>`).join('');
+  $('#menu').innerHTML = D.menu.map((k) => `<section id="k${k.id}"><h2>${esc(k.name)}</h2>${k.items.map((it) => `
+    <button class="item ${it.is_available ? '' : 'out'}" data-i="${it.id}" ${it.is_available ? '' : 'disabled'}>
+      ${it.image_path ? `<img src="${esc(it.image_path)}" alt="" loading="lazy">` : `<span class="ph" style="flex:none" aria-hidden="true">${esc(it.name[0])}</span>`}
+      <span><b>${esc(it.name)}</b>${it.description ? `<small>${esc(it.description)}</small>` : ''}
+      <span class="price">${egp(it.price_piasters)}</span>${it.is_available ? '' : '<span class="tag">خلص النهارده</span>'}</span>
+    </button>`).join('')}</section>`).join('');
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) {
+    document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', 'k' + b.dataset.k === e.target.id)); } }), { rootMargin: '-80px 0px -70% 0px' });
+  document.querySelectorAll('#menu section').forEach((x) => io.observe(x));
+  $('#tabs').onclick = (e) => { const b = e.target.closest('button'); if (!b) return;
+    document.querySelectorAll('#tabs button').forEach((x) => x.classList.toggle('on', x === b));
+    document.getElementById('k' + b.dataset.k).scrollIntoView({ behavior: 'smooth' }); };
+  $('#menu').onclick = (e) => { const b = e.target.closest('.item'); if (b && !b.disabled) openItem(b.dataset.i); };
+}
+
+const findItem = (id) => D.menu.flatMap((k) => k.items).find((i) => i.id === id);
+
+function openItem(id) {
+  const it = findItem(id); let qty = 1;
+  const canOrder = D.table.joined;
+  show(`<h3>${esc(it.name)}</h3>${it.description ? `<p style="color:var(--muted)">${esc(it.description)}</p>` : ''}
+    ${it.option_groups.map((g) => `<fieldset data-g="${g.id}" data-min="${g.min_select}" data-max="${g.max_select}">
+      <legend>${esc(g.name)} <small>${g.min_select ? 'مطلوب' : 'اختياري'}${g.max_select > 1 ? ` · لحد ${g.max_select}` : ''}</small></legend>
+      ${g.options.map((o) => `<label class="opt"><input type="${g.max_select === 1 ? 'radio' : 'checkbox'}" name="g${g.id}" value="${o.id}" ${o.is_available ? '' : 'disabled'}>
+        <span>${esc(o.name)}${o.is_available ? '' : ' (خلص)'}</span>${o.price_delta_piasters ? `<small>+${egp(o.price_delta_piasters)}</small>` : ''}</label>`).join('')}
+    </fieldset>`).join('')}
+    ${canOrder ? `<div class="qty"><button id="mn" aria-label="أقل">−</button><b id="q">١</b><button id="pl" aria-label="أكتر">+</button></div>
+    <p class="err" id="optE"></p><button class="btn full" id="add">ضيف للطلب</button>`
+    : '<p class="err">عشان تطلب، دخّل كود الترابيزة الأول.</p>'}`);
+  if (!canOrder) return;
+  const setQ = (n) => { qty = Math.min(20, Math.max(1, n)); $('#q').textContent = qty.toLocaleString('ar-EG'); };
+  $('#mn').onclick = () => setQ(qty - 1); $('#pl').onclick = () => setQ(qty + 1);
+  $('#add').onclick = () => {
+    const opts = []; let bad = null;
+    document.querySelectorAll('#sheetBody fieldset').forEach((f) => {
+      const on = [...f.querySelectorAll('input:checked')].map((x) => x.value);
+      if (on.length < +f.dataset.min || on.length > +f.dataset.max) bad = f.querySelector('legend').firstChild.textContent.trim();
+      opts.push(...on);
+    });
+    if (bad) { $('#optE').textContent = `اختار من "${bad}"`; return; }
+    const unit = it.price_piasters + it.option_groups.flatMap((g) => g.options).filter((o) => opts.includes(o.id)).reduce((s, o) => s + o.price_delta_piasters, 0);
+    const names = it.option_groups.flatMap((g) => g.options).filter((o) => opts.includes(o.id)).map((o) => o.name);
+    cart.push({ item_id: it.id, qty, option_ids: opts, name: it.name, extra: names.join('، '), unit });
+    idem = null; save(); hide(); renderBar(); suggest(it.id);
+  };
+}
+
+// بعد الإضافة: اللي المطعم بيرشّحه ولسه مش في الطلب
+function suggest(justAdded) {
+  const list = D.menu.flatMap((k) => k.items).filter((i) => i.is_featured && i.is_available && i.id !== justAdded && !cart.some((l) => l.item_id === i.id)).slice(0, 3);
+  if (!list.length) return;
+  show(`<h2>تكمّل طلبك بإيه؟</h2>${list.map((i) => `<button class="item" data-sg="${i.id}"><span><b>${esc(i.name)}</b><span class="price">${egp(i.price_piasters)}</span></span></button>`).join('')}<button class="btn ghost full" id="no">لا، كده تمام</button>`);
+  $('#no').onclick = hide;
+  document.querySelectorAll('[data-sg]').forEach((b) => b.onclick = () => openItem(b.dataset.sg));
+}
+
+function save() { store.set('cart', cart); store.set('idem', idem); }
+const total = () => cart.reduce((s, l) => s + l.unit * l.qty, 0);
+
+function renderBar() {
+  const b = $('#bar'); const n = cart.reduce((s, l) => s + l.qty, 0);
+  b.style.display = n ? 'flex' : 'none';
+  $('#barN').textContent = `شوف طلبك (${n.toLocaleString('ar-EG')})`; $('#barT').textContent = egp(total());
+  b.onclick = openCart;
+}
+
+function openCart() {
+  show(`<h3>طلبك</h3>${cart.map((l, i) => `<div class="row"><span>${l.qty.toLocaleString('ar-EG')}× ${esc(l.name)}${l.extra ? `<br><small style="color:var(--muted)">${esc(l.extra)}</small>` : ''}</span>
+    <span>${egp(l.unit * l.qty)}<br><button data-rm="${i}" style="color:#B91C1C;font-size:.85rem">شيل</button></span></div>`).join('')}
+    <div class="row"><b>الإجمالي</b><b>${egp(total())}</b></div>
+    <p style="color:var(--muted);font-size:.92rem;margin-top:10px">معاك حد لسه ماطلبش؟ ضيف طلبه هنا، أو يطلب من موبايله بنفس كود الترابيزة.</p>
+    <textarea id="note" rows="2" maxlength="300" placeholder="ملاحظة للمطبخ (اختياري)"></textarea>
+    <p class="err" id="sendE"></p><button class="btn full" id="send">ابعت الطلب</button>`);
+  $('#sheetBody').onclick = (e) => { const r = e.target.dataset.rm; if (r === undefined) return;
+    cart.splice(+r, 1); idem = null; save(); renderBar(); cart.length ? openCart() : hide(); };
+  $('#send').onclick = async () => {
+    const b = $('#send'); b.disabled = true; b.textContent = 'بيتبعت…';
+    idem ||= Array.from(crypto.getRandomValues(new Uint8Array(16)), (x) => x.toString(16).padStart(2, '0')).join(''); save(); // نفس المفتاح لو اتبعت تاني بعد فشل النت
+    try {
+      await api('/orders', { idempotency_key: idem, note: $('#note').value, items: cart.map(({ item_id, qty, option_ids }) => ({ item_id, qty, option_ids })) });
+      cart = []; idem = null; save(); hide(); renderBar(); poll(true); loyaltyPrompt();
+    } catch (e) { $('#sendE').textContent = say(e); b.disabled = false; b.textContent = 'ابعت الطلب'; }
+  };
+}
+
+async function poll(now) {
+  clearTimeout(pollT);
+  if (!document.hidden || now) {
+    try {
+      const { orders } = await api('/session');
+      $('#mine').style.display = orders.length ? 'block' : 'none';
+      $('#orders').innerHTML = orders.slice().reverse().map((o) => `<div class="order"><span class="st">${D.restaurant.pay_first && o.status === 'submitted' && !o.paid ? `ادفع ${egp(o.due_piasters)} للكاشير عشان يتحضّر` : STATUS[o.status]}</span>
+        ${o.items.map((i) => `<div>${i.qty.toLocaleString('ar-EG')}× ${esc(i.name)}</div>`).join('')}</div>`).join('');
+    } catch (e) { if (e === 'table_closed' || e === 'join_required') { D.table.joined = false; D.table.open = e !== 'table_closed'; renderGate(); return; } }
+  }
+  pollT = setTimeout(poll, 6000);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && D?.table.joined) poll(true); });
+
+document.querySelectorAll('[data-call]').forEach((b) => b.onclick = async () => {
+  b.disabled = true;
+  try { await api('/calls', { kind: b.dataset.call }); b.textContent = b.dataset.call === 'call_waiter' ? 'الجرسون جاي' : 'الحساب جاي'; }
+  catch (e) { alert(say(e)); b.disabled = false; }
+});
+
+function loyaltyPrompt() {
+  const R = D.restaurant; if (!R.loyalty_enabled || D.customer.registered) return;
+  const L = $('#loyal'); L.style.display = 'block';
+  L.innerHTML = `<b>هدية كل ${R.loyalty_visits.toLocaleString('ar-EG')} زيارات</b><p style="color:var(--muted);font-size:.92rem">سجّل رقمك، وبعد كل زيارة بتقرّب من هديتك.</p>
+    <input class="field" id="nick" maxlength="40" placeholder="نناديك بإيه؟" value="${esc(local.get('nick') || '')}"><input class="field" id="ph" inputmode="tel" maxlength="11" placeholder="رقم الموبايل" style="direction:ltr;text-align:right">
+    <label class="opt" style="border:0"><input type="checkbox" id="offers"><span>ابعتولي العروض</span></label>
+    <p class="err" id="lE"></p><button class="btn full" id="reg">سجّل</button>`;
+  $('#reg').onclick = async () => {
+    try { await api('/customer', { nickname: $('#nick').value, phone: $('#ph').value.trim(), accepts_offers: $('#offers').checked });
+      D.customer.registered = true; L.innerHTML = `<b>اتسجلت. أهلاً ${esc($('#nick')?.value || '')}!</b>`; }
+    catch (e) { $('#lE').textContent = e === 'invalid_field' ? 'اتأكد من الاسم ورقم الموبايل (١١ رقم).' : say(e); }
+  };
+}
+
+function renderFoot() {
+  const R = D.restaurant, L = [['instagram_url', 'إنستجرام'], ['facebook_url', 'فيسبوك'], ['tiktok_url', 'تيك توك'], ['maps_url', 'قيّمنا على جوجل']];
+  $('#foot').innerHTML = L.filter(([k]) => R[k]).map(([k, n]) => `<a href="${esc(R[k])}" target="_blank" rel="noopener">${n}</a>`).join('');
+}
+
+function show(html) { $('#sheetBody').onclick = null; $('#sheetBody').innerHTML = html; $('#sheet').style.display = 'block'; }
+function hide() { $('#sheet').style.display = 'none'; }
+$('#sheet').onclick = (e) => { if (e.target.id === 'sheet') hide(); };
+load();
+</script>
+</body>
+</html>

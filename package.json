@@ -1,0 +1,16 @@
+{
+  "name": "lahza",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "24.x" },
+  "scripts": {
+    "migrate": "node --env-file-if-exists=.env scripts/migrate.mjs",
+    "test": "node --env-file-if-exists=.env --test --test-concurrency=1 tests/*.test.mjs",
+    "create-admin": "node --env-file-if-exists=.env scripts/create-admin.mjs",
+    "seed": "node --env-file-if-exists=.env scripts/seed-staging.mjs",
+    "dev": "node --env-file-if-exists=.env scripts/dev-server.mjs"
+  },
+  "dependencies": {
+    "pg": "8.13.1"
+  }
+}
