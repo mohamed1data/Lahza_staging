@@ -1,6 +1,7 @@
 {
   "regions": ["fra1"],
   "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api?__p=$1" },
     { "source": "/admin", "destination": "/admin.html" },
     { "source": "/t/:token", "destination": "/t.html" },
     { "source": "/s/:slug", "destination": "/staff.html" }
