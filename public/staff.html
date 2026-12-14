@@ -40,9 +40,9 @@ input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:
 .warn{background:#FFFBEB;border:1px solid #FCD34D;color:var(--warn);padding:10px;border-radius:12px;margin:8px 0;font-size:.92rem}
 .sep{height:1px;background:var(--line);margin:14px 0}
 #print{display:none}
-@page{size:80mm auto;margin:0}
+@page{margin:0}
 @media print{html,body{background:#fff!important;padding:0!important}body>*:not(#print){display:none!important}
-#print{display:block;width:72mm;margin:0 auto;padding:4mm 0;font:13px/1.5 "Readex Pro",system-ui,sans-serif;color:#000;direction:rtl}
+#print{display:block;width:100%;max-width:72mm;margin:0 auto;padding:4mm 2mm;font:13px/1.5 "Readex Pro",system-ui,sans-serif;color:#000;direction:rtl}
 #print .c{text-align:center}#print .r{display:flex;justify-content:space-between;gap:6px}#print hr{border:0;border-top:1px dashed #000;margin:6px 0}
 #print .code{font-size:38px;font-weight:700;text-align:center;letter-spacing:8px;direction:ltr;margin:6px 0}}
 </style>
@@ -166,7 +166,7 @@ function actions(o) {
   const due = !o.paid && (!o.table_label || (ME.restaurant.pay_first && o.status === 'submitted'));
   if (!k && due && o.status !== 'cancelled') {
     if (ME.restaurant.pay_first && o.status === 'submitted') a.shift(); // مفيش قبول من غير دفع
-    a.push(`<b style="width:100%">استلمت ${egp(o.subtotal_piasters)}:</b>` + PAY.map(([m, l]) => `<button class="btn ok" data-o="${o.id}" data-pay="${m}">${l}</button>`).join(''));
+    a.push(`<b style="width:100%">استلمت ${egp(o.due_piasters)}:</b>` + PAY.map(([m, l]) => `<button class="btn ok" data-o="${o.id}" data-pay="${m}">${l}</button>`).join(''));
   }
   return a.length ? `<div class="acts">${a.join('')}</div>` : '';
 }
@@ -194,8 +194,10 @@ const rid = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (x) => 
 async function loadCounter() { try { menu = (await api('/menu')).items; renderCounter(); } catch (e) { if (e !== 'login_required') alert(say(ecode(e))); } }
 function renderCounter() {
   const total = cart.reduce((s, l) => s + l.unit * l.qty, 0);
+  const R = ME.restaurant, service = Math.round(total * R.service_bps / 10000);
+  const due = total + service + Math.round((total + service) * R.tax_bps / 10000); // نفس حسبة الفاتورة
   $('#counter').innerHTML = `${cart.map((l, i) => `<div class="row"><span>${n2(l.qty)}× ${esc(l.name)} <small class="opts">${esc(l.extra)}</small></span><span>${egp(l.unit * l.qty)} <button data-rm="${i}" style="color:var(--bad)">شيل</button></span></div>`).join('')}
-    ${cart.length ? `<div class="row"><b>الإجمالي قبل الخدمة والضريبة</b><b>${egp(total)}</b></div><div class="acts"><b style="width:100%">استلمت الدفع:</b>${PAY.map(([m, l]) => `<button class="btn ok" data-co="${m}">${l}</button>`).join('')}</div><div class="sep"></div>` : ''}
+    ${cart.length ? `<div class="row"><b>المطلوب${due > total ? ' (شامل الخدمة والضريبة)' : ''}</b><b>${egp(due)}</b></div><div class="acts"><b style="width:100%">استلمت الدفع:</b>${PAY.map(([m, l]) => `<button class="btn ok" data-co="${m}">${l}</button>`).join('')}</div><div class="sep"></div>` : ''}
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${menu.map((i) => `<button class="btn sec" data-add="${i.id}" ${i.is_available ? '' : 'disabled'}>${esc(i.name)}<br><small>${egp(i.price_piasters)}</small></button>`).join('')}</div>`;
 }
 function addLine(it, ids) {

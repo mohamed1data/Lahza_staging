@@ -79,6 +79,7 @@ test('المنيو بيرجع بشكل المطعم، ومن غير الأقسا
   assert.equal(r.body.restaurant.slug, undefined);
   const names = r.body.menu.flatMap((k) => k.items.map((i) => i.name));
   assert.ok(names.includes('لاتيه') && names.includes('كنافة'));
+  assert.equal(r.body.menu.flatMap((k) => k.items).find((i) => i.name === 'لاتيه').is_featured, true);
   assert.ok(!names.includes('صنف مخفي') && !names.includes('صنف في قسم مخفي'));
   assert.equal(r.body.menu.flatMap((k) => k.items).find((i) => i.name === 'كنافة').is_available, false);
   assert.deepEqual(r.body.table, { label: '1', open: false, joined: false });
@@ -380,11 +381,30 @@ test('الدفع قبل التحضير: مفيش قبول من غير دفع، �
   const { cust, token } = await seatedCustomer(B, cashier, 0);
   const o = (await cust.post(`/api/t/${token}/orders`, { idempotency_key: idem(), items: [{ item_id: B.menu.tea, qty: 1 }] })).body.order;
   assert.equal((await cashier.patch(`/api/s/${B.slug}/orders/${o.id}`, { status: 'accepted' })).body.error, 'payment_required');
-  assert.equal((await cashier.post(`/api/s/${B.slug}/orders/${o.id}/pay`, { payment_method: 'cash' })).status, 200);
+  const paidRes = await cashier.post(`/api/s/${B.slug}/orders/${o.id}/pay`, { payment_method: 'cash' });
+  assert.equal(paidRes.status, 200);
+  assert.equal(o.due_piasters, paidRes.body.receipt.total_piasters, 'المطلوب على الشاشة = الفاتورة');
   const after = (await cust.get(`/api/t/${token}/session`)).body.orders.find((x) => x.id === o.id);
   assert.deepEqual([after.status, after.paid], ['accepted', true]);
   const row = (await cashier.get(`/api/s/${B.slug}/floor`)).body.tables.find((x) => x.id === B.tables[0].id);
   const closed = await cashier.post(`/api/s/${B.slug}/sessions/${row.session_id}/close`, { payment_method: 'cash' });
   assert.deepEqual([closed.status, closed.body.receipt], [200, null]);
   await withTenant(B.id, (c) => c.query('UPDATE app.tenant_settings SET pay_first = false'));
+});
+
+test('المنصة: من غير دخول مرفوض، والأدمن يعمل مطعم بكاشير شغال', async () => {
+  const b = browser();
+  assert.equal((await b.get('/api/p/tenants')).status, 401);
+  await admin.query('INSERT INTO app.platform_admins (login, secret_hash) VALUES ($1,$2)', [`adm-${run}`, await hashSecret('Admin-pass-123456')]);
+  try {
+    assert.equal((await b.post('/api/p/login', { login: `adm-${run}`, secret: 'x' })).status, 401);
+    assert.equal((await b.post('/api/p/login', { login: `adm-${run}`, secret: 'Admin-pass-123456' })).status, 200);
+    const r = await b.post('/api/p/tenants', { slug: `t-${run}-new`, name: 'جديد', tables: 2 });
+    assert.equal(r.status, 201, JSON.stringify(r.body));
+    assert.equal(r.body.tables.length, 2);
+    await staffLogin({ slug: r.body.slug }, 'cashier', r.body.cashier_pin);
+    assert.equal((await b.post('/api/p/tenants', { slug: `t-${run}-new`, name: 'x', tables: 1 })).status, 409);
+  } finally {
+    await admin.query('DELETE FROM app.platform_admins WHERE login = $1', [`adm-${run}`]);
+  }
 });
